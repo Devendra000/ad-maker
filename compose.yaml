@@ -1,0 +1,21 @@
+services:
+  app:
+    build: ./app
+    restart: unless-stopped
+    init: true
+    # The computer's own network, so it reaches Ollama without opening the firewall. It only listens on 127.0.0.1.
+    network_mode: host
+    environment:
+      VOICE_URL: http://127.0.0.1:3051
+      OLLAMA_URL: ${OLLAMA_URL:-http://127.0.0.1:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+    volumes: ["ads:/data"]
+  voice:
+    build: ./voice
+    restart: unless-stopped
+    init: true
+    ports: ["127.0.0.1:3051:8000"]
+    volumes: ["models:/models"]
+volumes:
+  ads:
+  models:

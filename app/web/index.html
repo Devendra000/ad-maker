@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad maker</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Ad maker</h1>
+  <label class="pick">Ad <select id="ads"></select></label>
+  <button id="new" type="button">New ad</button>
+  <button id="delete" type="button" class="quiet">Delete</button>
+  <p id="saved" role="status"></p>
+</header>
+<p id="problem" role="alert" hidden></p>
+<main>
+  <div id="editor">
+    <section id="ai" aria-label="The AI that writes">
+      <div class="fields"><label class="wide">AI that writes the draft <select id="writer"></select></label></div>
+      <p id="online" class="hint" hidden>The text of your description or website is sent to Google. On Gemini’s free plan, Google may use it to improve its products. Recordings are never sent.</p>
+      <details id="gemini">
+        <summary>Use Gemini</summary>
+        <form id="gemini-form">
+          <label>Gemini key <input id="gemini-key" type="password" autocomplete="off" required maxlength="200"></label>
+          <p class="hint">Make one at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">Google AI Studio</a>. It’s kept on this computer only.</p>
+          <div class="row"><button id="gemini-save" type="submit">Save the key</button><button id="gemini-forget" type="button" class="quiet" hidden>Remove the key</button></div>
+        </form>
+      </details>
+    </section>
+    <form id="site">
+      <h2>Make an ad about a website</h2>
+      <p class="hint">Give the address of your own site, also one that only runs on this computer. Ad maker looks at it, records it, and the AI writes a draft.</p>
+      <div class="fields">
+        <label>Name <input id="site-name" maxlength="60" placeholder="Automobiles Nepal"></label>
+        <label>Address <input id="site-address" required maxlength="500" placeholder="http://localhost:3000"></label>
+      </div>
+      <div class="row"><button id="visit" type="submit" class="main">Look at it and write a draft</button><label><input id="site-video" type="checkbox" checked>Make the video too</label></div>
+    </form>
+    <details id="draft">
+      <summary>No website? Describe it, and the AI writes a draft</summary>
+      <label for="about">What is the ad for? Say what it does, who it's for, and what's free or special.</label>
+      <textarea id="about" rows="5" maxlength="3000"></textarea>
+      <div class="row"><button id="write" type="button">Write a new ad</button></div>
+    </details>
+    <section id="settings" aria-label="The whole ad"></section>
+    <ol id="scenes"></ol>
+    <div class="row" id="add" aria-label="Add a scene"></div>
+  </div>
+  <aside>
+    <div id="frame"><iframe id="stage" src="/stage/stage.html" title="Preview" tabindex="-1"></iframe></div>
+    <div class="row"><button id="play" type="button">Play</button><input id="time" type="range" min="0" max="1" step="0.01" value="0" aria-label="Moment in the ad"><output id="clock">0 s</output></div>
+    <p class="hint">The preview has no sound. In the video, each scene waits for the voice.</p>
+    <button id="make" type="button" class="main">Make the video</button>
+    <div id="progress" hidden><progress max="1"></progress><p role="status"></p></div>
+    <div id="result" hidden><h2>Your video</h2><video controls playsinline></video><a class="button" download>Download</a></div>
+  </aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

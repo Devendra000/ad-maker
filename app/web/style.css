@@ -1,0 +1,51 @@
+@font-face { font-family: Heading; src: url(/fonts/Anek-SemiBold.ttf); }
+:root { color-scheme: light dark; --ground: light-dark(#fff, #16171b); --panel: light-dark(#f1f2f4, #212329); --line: light-dark(#8b8e98, #6d717d); --ink: light-dark(#17181c, #f2f3f5); --soft: light-dark(#53565f, #b3b6c0); --main: #b3261e; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+h1, h2 { margin: 0; font: 400 26px/1.1 Heading, sans-serif; }
+h2 { font-size: 21px; }
+header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 24px; background: var(--ground); border-bottom: 1px solid var(--line); }
+header h1 { margin-right: 12px; }
+#saved { margin: 0 0 0 auto; color: var(--soft); }
+#problem { margin: 16px 24px 0; padding: 12px 16px; border-radius: 8px; color: #fff; background: #8c1d18; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: 32px; max-width: 1240px; margin: 0 auto; padding: 24px; align-items: start; }
+aside { position: sticky; top: 84px; display: grid; gap: 12px; }
+label { display: block; font-weight: 600; font-size: 15px; }
+input, textarea, select { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); color: var(--ink); font: inherit; font-weight: 400; font-size: 16px; }
+textarea { resize: vertical; }
+input[type=checkbox] { display: inline-block; width: 22px; min-height: 22px; margin: 0 8px 0 0; vertical-align: -5px; }
+input[type=color] { padding: 4px; width: 60px; }
+input[type=range] { padding: 0; margin: 0; flex: 1; }
+.pick { display: flex; align-items: center; gap: 8px; }
+.pick select { width: 220px; margin: 0; }
+button, .button { display: inline-block; min-height: 44px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; text-align: center; text-decoration: none; cursor: pointer; }
+button:hover, .button:hover { border-color: var(--ink); }
+button:disabled { opacity: 0.55; cursor: default; }
+button.main { background: var(--main); border-color: var(--main); color: #fff; font-size: 18px; }
+button.quiet { background: none; border-color: transparent; text-decoration: underline; }
+:focus-visible { outline: 3px solid #4a7dff; outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.hint { margin: 0; color: var(--soft); font-size: 14px; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; align-items: end; }
+.wide { grid-column: 1 / -1; }
+#ai, #site, #draft, #settings, .scene { margin-bottom: 18px; padding: 18px; border-radius: 12px; background: var(--panel); }
+summary { font-weight: 600; cursor: pointer; }
+details label { margin: 12px 0; }
+#site { display: grid; gap: 12px; border: 2px solid var(--main); }
+#scenes { margin: 0; padding: 0; list-style: none; }
+.scene > .row:first-child { margin-bottom: 14px; }
+.scene h2 { margin-right: auto; }
+.scene audio { height: 44px; max-width: 100%; }
+input[type=file] { padding: 7px; }
+.point { display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 10px; align-items: end; }
+#frame { position: relative; overflow: hidden; border-radius: 10px; background: #000; margin: 0 auto; }
+#stage { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+#result { display: grid; gap: 10px; }
+#result video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; }
+progress { width: 100%; height: 14px; accent-color: var(--main); }
+#progress p { margin: 4px 0 0; }
+@media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } aside { position: static; } header { position: static; padding-inline: 16px; } .point { grid-template-columns: 1fr; } }
+#gemini { margin-top: 12px; }
+#gemini-form, #online { margin-top: 12px; }
+#gemini-form .row { margin-top: 12px; }
